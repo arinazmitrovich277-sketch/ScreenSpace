@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenSpace — Магазин телевизоров</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html"><img src="images/logo.svg" alt="Логотип магазина ScreenSpace" width="180" height="40"></a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html" class="is-active">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html">Кабинет</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Магазин телевизоров «ScreenSpace»</h1>
+        <p>Подберите идеальный телевизор с учётом диагонали экрана и размеров вашей комнаты.</p>
+
+        <section class="panel">
+            <h2>Калькулятор подбора диагонали</h2>
+            <form id="room-calc-form" novalidate>
+                <div class="form-group">
+                    <label for="room-area">Площадь комнаты (м²)</label>
+                    <input type="number" id="room-area" min="5" max="100" placeholder="Например, 18">
+                    <span id="area-error" class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                    <label for="view-dist">Расстояние до экрана (м)</label>
+                    <input type="number" id="view-dist" step="0.1" min="1" max="6" placeholder="Например, 2.5">
+                    <span id="dist-error" class="error-msg"></span>
+                </div>
+                <button type="submit" class="btn">Рассчитать диагональ</button>
+            </form>
+            <div id="calc-result" class="status-box is-success is-hidden"></div>
+        </section>
+
+        <section>
+            <h2>Популярные модели</h2>
+            <div id="featured-tvs" class="tv-grid">Загрузка моделей...</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Магазин телевизоров «ScreenSpace». Санкт-Петербург.</p>
+        </div>
+    </footer>
+</body>
+</html>

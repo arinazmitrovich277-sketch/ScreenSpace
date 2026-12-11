@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40">
+  <rect x="2" y="6" width="36" height="24" rx="4" fill="#005bff" />
+  <rect x="6" y="10" width="28" height="16" rx="2" fill="#ffffff" />
+  <path d="M14 34 H26" stroke="#005bff" stroke-width="3" stroke-linecap="round" />
+  <text x="46" y="26" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">ScreenSpace</text>
+</svg>

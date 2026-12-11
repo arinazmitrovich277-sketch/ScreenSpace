@@ -1,0 +1,342 @@
+:root {
+    --bg-page: #f5f7fa;
+    --bg-card: #ffffff;
+    --text-main: #1a1a1a;
+    --text-muted: #525866;
+    --brand: #005bff;
+    --brand-hover: #0046c7;
+    --border: #dce1ea;
+    --error: #c92a2a;
+    --success: #2b8a3e;
+    --radius: 8px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Шапка и навигация */
+.site-header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+}
+
+.header-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.site-nav a {
+    color: var(--text-main);
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+    .site-nav a.is-active {
+        color: var(--brand);
+        background-color: #eef3ff;
+    }
+
+main {
+    flex: 1;
+    padding: 1.5rem 0;
+}
+
+h1 {
+    font-size: 1.75rem;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+/* Карточки и сетка */
+.tv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.card-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.card-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Кнопки и формы */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--brand);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+}
+
+    .btn:hover {
+        background-color: var(--brand-hover);
+        text-decoration: none;
+    }
+
+.btn-secondary {
+    background-color: #e9ecef;
+    color: var(--text-main);
+}
+
+    .btn-secondary:hover {
+        background-color: #dde2e6;
+    }
+
+.panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    font-weight: 500;
+}
+
+input, select, textarea {
+    font: inherit;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+}
+
+.filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+    .filters-bar .form-group {
+        margin-bottom: 0;
+        min-width: 180px;
+    }
+
+.error-text {
+    color: var(--error);
+    font-size: 0.875rem;
+    min-height: 1.2em;
+}
+
+.status-box {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    margin: 1rem 0;
+    background-color: #eef3ff;
+    color: var(--text-main);
+}
+
+    .status-box.is-error {
+        background-color: #fff5f5;
+        color: var(--error);
+        border: 1px solid #ffc9c9;
+    }
+
+    .status-box.is-success {
+        background-color: #ebfbee;
+        color: var(--success);
+        border: 1px solid #b2f2bb;
+    }
+
+.is-hidden {
+    display: none;
+}
+
+/* Таблица */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-card);
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background-color: #f1f3f5;
+}
+
+/* Подвал */
+.site-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+/* Новогодняя гирлянда в шапке */
+.site-header {
+    position: relative;
+}
+
+.garland {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    overflow: hidden;
+    pointer-events: none;
+    border-top: 1px solid #cbd5e1;
+}
+
+.garland-bulb {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 60% 60%;
+    animation: twinkle 1.8s infinite alternate ease-in-out;
+}
+
+    .garland-bulb:nth-child(4n+1) {
+        background: #ef4444;
+        box-shadow: 0 2px 6px rgba(239, 68, 68, 0.7);
+        animation-delay: 0s;
+    }
+
+    .garland-bulb:nth-child(4n+2) {
+        background: #f59e0b;
+        box-shadow: 0 2px 6px rgba(245, 158, 11, 0.7);
+        animation-delay: 0.4s;
+    }
+
+    .garland-bulb:nth-child(4n+3) {
+        background: #10b981;
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.7);
+        animation-delay: 0.8s;
+    }
+
+    .garland-bulb:nth-child(4n+4) {
+        background: #3b82f6;
+        box-shadow: 0 2px 6px rgba(59, 130, 246, 0.7);
+        animation-delay: 1.2s;
+    }
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
