@@ -96,10 +96,15 @@ function initFeedbackForm() {
     });
 }
 
-// Построение карточки ТВ (без innerHTML для данных)
+// Построение карточки ТВ 
 function createTvCard(tv) {
     const article = document.createElement("article");
     article.className = "card";
+
+    const img = document.createElement("img");
+    img.src = "/static/images/tv.svg";
+    img.alt = tv.name;
+    img.className = "product-card-img";
 
     const h3 = document.createElement("h3");
     h3.className = "card-title";
@@ -130,20 +135,8 @@ function createTvCard(tv) {
     addBtn.dataset.price = tv.price;
 
     actions.append(link, addBtn);
-    article.append(h3, meta, price, actions);
+    article.append(img, h3, meta, price, actions);
     return article;
-}
-
-function addToCart(id, name, price) {
-    const cart = JSON.parse(localStorage.getItem("tv_cart") ?? "[]");
-    const existing = cart.find(item => item.id === id);
-    if (existing) {
-        existing.quantity += 1;
-    } else {
-        cart.push({ id, name, price, quantity: 1 });
-    }
-    localStorage.setItem("tv_cart", JSON.stringify(cart));
-    alert(`Товар «${name}» добавлен в корзину`);
 }
 
 //Загрузка каталога и популярных моделей с сервера (ПР 2 + ПР 3)
