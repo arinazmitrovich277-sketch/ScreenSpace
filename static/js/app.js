@@ -138,6 +138,17 @@ function createTvCard(tv) {
     article.append(img, h3, meta, price, actions);
     return article;
 }
+function addToCart(id, name, price) {
+    const cart = JSON.parse(localStorage.getItem("tv_cart") ?? "[]");
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ id, name, price, quantity: 1 });
+    }
+    localStorage.setItem("tv_cart", JSON.stringify(cart));
+    window.location.href = "cart.html";
+}
 
 //Загрузка каталога и популярных моделей с сервера (ПР 2 + ПР 3)
 async function initCatalogAndFeatured() {
