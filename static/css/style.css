@@ -340,3 +340,9 @@ th {
         transform: scale(1.08);
     }
 }
+.product-card-img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 0.75rem;
+}
