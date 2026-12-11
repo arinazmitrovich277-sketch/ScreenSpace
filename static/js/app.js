@@ -102,7 +102,7 @@ function createTvCard(tv) {
     article.className = "card";
 
     const img = document.createElement("img");
-    img.src = "/static/images/tv.svg";
+    img.src = "/images/tv.svg";
     img.alt = tv.name;
     img.className = "product-card-img";
 
