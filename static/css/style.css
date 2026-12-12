@@ -399,3 +399,105 @@ th {
     padding: 24px;
   }
 }
+.site-footer {
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.footer-contacts p {
+  margin: 0 0 6px;
+}
+
+.footer-contacts p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-title {
+  font-weight: 600;
+}
+.contacts-page h1 {
+  margin: 16px 0;
+}
+
+/* Верхний ряд: Контакты и Карта строго одинакового размера */
+.contacts-top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  height: 260px;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.contact-box h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.contact-box p {
+  margin: 6px 0;
+}
+
+.map-wrap {
+  flex: 1;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Нижний блок: компактная обратная связь в один ряд */
+.feedback-box {
+  margin: 0;
+}
+
+.feedback-box h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.feedback-inline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.field-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-btn {
+  padding-top: 24px;
+}
+
+@media (max-width: 850px) {
+  .contacts-top-row,
+  .feedback-inline {
+    grid-template-columns: 1fr;
+  }
+  .contact-box {
+    height: auto;
+  }
+  .map-wrap {
+    height: 220px;
+  }
+  .field-btn {
+    padding-top: 0;
+  }
+}
