@@ -27,65 +27,61 @@
         <h1>Личный кабинет</h1>
 
 <section id="auth-section">
-  <!-- Экран 1: Вход -->
-  <div id="login-screen" class="auth-card">
-    <div class="auth-info">
-      <h1>Вход</h1>
-      <p>Перейти в личный кабинет «ScreenSpace»</p>
-    </div>
+      <div id="auth-status" class="status-box is-hidden"></div>
 
-    <form id="login-form" class="auth-form">
-      <div class="form-group">
-        <label for="login-username">Логин</label>
-        <input type="text" id="login-username" required>
+      <div id="login-screen" class="auth-card">
+        <div class="auth-info">
+          <h1>Вход</h1>
+          <p>Перейти в личный кабинет «ScreenSpace»</p>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-username">Логин</label>
+            <input type="text" id="login-username" name="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Пароль</label>
+            <input type="password" id="login-password" name="password" required>
+          </div>
+
+          <div class="auth-footer">
+            <a href="#register" id="go-register" class="auth-link">Создать аккаунт</a>
+            <button type="submit" class="btn">Войти</button>
+          </div>
+        </form>
       </div>
 
-      <div class="form-group">
-        <label for="login-password">Пароль</label>
-        <input type="password" id="login-password" required>
+      <div id="register-screen" class="auth-card" hidden>
+        <div class="auth-info">
+          <h1>Регистрация</h1>
+          <p>Создайте аккаунт в «ScreenSpace»</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="reg-username">Логин</label>
+            <input type="text" id="reg-username" name="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Электронная почта</label>
+            <input type="email" id="reg-email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Пароль</label>
+            <input type="password" id="reg-password" name="password" required>
+          </div>
+
+          <div class="auth-footer">
+            <a href="#login" id="go-login" class="auth-link">Уже есть аккаунт</a>
+            <button type="submit" class="btn">Зарегистрироваться</button>
+          </div>
+        </form>
       </div>
-
-      <p id="login-error" class="error-msg"></p>
-
-      <div class="auth-footer">
-        <a href="#register" id="go-register" class="auth-link">Создать аккаунт</a>
-        <button type="submit" class="btn">Войти</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- Экран 2: Регистрация -->
-  <div id="register-screen" class="auth-card" hidden>
-    <div class="auth-info">
-      <h1>Регистрация</h1>
-      <p>Создайте аккаунт в «ScreenSpace»</p>
-    </div>
-
-    <form id="register-form" class="auth-form">
-      <div class="form-group">
-        <label for="reg-username">Логин</label>
-        <input type="text" id="reg-username" required>
-      </div>
-
-      <div class="form-group">
-        <label for="reg-email">Электронная почта</label>
-        <input type="email" id="reg-email" required>
-      </div>
-
-      <div class="form-group">
-        <label for="reg-password">Пароль</label>
-        <input type="password" id="reg-password" required>
-      </div>
-
-      <p id="register-error" class="error-msg"></p>
-
-      <div class="auth-footer">
-        <a href="#login" id="go-login" class="auth-link">Уже есть аккаунт</a>
-        <button type="submit" class="btn">Зарегистрироваться</button>
-      </div>
-    </form>
-  </div>
-</section>
+    </section>
 
         <div id="user-section" class="is-hidden">
             <section class="panel">
