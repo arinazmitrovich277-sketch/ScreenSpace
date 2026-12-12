@@ -372,20 +372,29 @@ async function initProfilePage() {
         }
     };
 
-    document.querySelector("#login-form").addEventListener("submit", async (e) => {
+   document.querySelector("#login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const data = Object.fromEntries(new FormData(e.target));
+        const raw = Object.fromEntries(new FormData(e.target));
+        const payload = {
+            username: raw.username,
+            email: raw.username,
+            password: raw.password
+        };
         const res = await fetch("/api/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
+            body: JSON.stringify(payload)
         });
         if (res.ok) {
             loadProfile();
         } else {
-            const err = await res.json();
+            const err = await res.json().catch(() => ({}));
             statusBox.className = "status-box is-error";
-            statusBox.textContent = err.detail || "Ошибка входа";
+            if (Array.isArray(err.detail)) {
+                statusBox.textContent = err.detail.map(d => d.msg).join(", ");
+            } else {
+                statusBox.textContent = err.detail || "Ошибка входа";
+            }
         }
     });
 
