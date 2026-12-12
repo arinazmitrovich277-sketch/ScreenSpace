@@ -26,42 +26,66 @@
     <main class="container">
         <h1>Личный кабинет</h1>
 
-        <div id="auth-section">
-            <section class="panel">
-                <h2>Вход</h2>
-                <form id="login-form">
-                    <div class="form-group">
-                        <label for="login-email">Email</label>
-                        <input type="email" id="login-email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="login-pass">Пароль</label>
-                        <input type="password" id="login-pass" name="password" required>
-                    </div>
-                    <button type="submit" class="btn">Войти</button>
-                </form>
-            </section>
+<section id="auth-section">
+  <!-- Экран 1: Вход -->
+  <div id="login-screen" class="auth-card">
+    <div class="auth-info">
+      <h1>Вход</h1>
+      <p>Перейти в личный кабинет «ScreenSpace»</p>
+    </div>
 
-            <section class="panel">
-                <h2>Регистрация</h2>
-                <form id="register-form">
-                    <div class="form-group">
-                        <label for="reg-name">Имя пользователя</label>
-                        <input type="text" id="reg-name" name="username" required minlength="3">
-                    </div>
-                    <div class="form-group">
-                        <label for="reg-email">Email</label>
-                        <input type="email" id="reg-email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="reg-pass">Пароль (от 6 символов)</label>
-                        <input type="password" id="reg-pass" name="password" required minlength="6">
-                    </div>
-                    <button type="submit" class="btn">Зарегистрироваться</button>
-                </form>
-            </section>
-            <div id="auth-status" class="status-box is-hidden"></div>
-        </div>
+    <form id="login-form" class="auth-form">
+      <div class="form-group">
+        <label for="login-username">Логин</label>
+        <input type="text" id="login-username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Пароль</label>
+        <input type="password" id="login-password" required>
+      </div>
+
+      <p id="login-error" class="error-msg"></p>
+
+      <div class="auth-footer">
+        <a href="#register" id="go-register" class="auth-link">Создать аккаунт</a>
+        <button type="submit" class="btn">Войти</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Экран 2: Регистрация -->
+  <div id="register-screen" class="auth-card" hidden>
+    <div class="auth-info">
+      <h1>Регистрация</h1>
+      <p>Создайте аккаунт в «ScreenSpace»</p>
+    </div>
+
+    <form id="register-form" class="auth-form">
+      <div class="form-group">
+        <label for="reg-username">Логин</label>
+        <input type="text" id="reg-username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email">Электронная почта</label>
+        <input type="email" id="reg-email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Пароль</label>
+        <input type="password" id="reg-password" required>
+      </div>
+
+      <p id="register-error" class="error-msg"></p>
+
+      <div class="auth-footer">
+        <a href="#login" id="go-login" class="auth-link">Уже есть аккаунт</a>
+        <button type="submit" class="btn">Зарегистрироваться</button>
+      </div>
+    </form>
+  </div>
+</section>
 
         <div id="user-section" class="is-hidden">
             <section class="panel">
@@ -76,10 +100,15 @@
         </div>
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p>&copy; 2026 Магазин телевизоров «ScreenSpace». Санкт-Петербург.</p>
-        </div>
-    </footer>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Магазин телевизоров «ScreenSpace». Санкт-Петербург.</span>
+    <span>
+      <a href="contacts.html">Контакты</a> •
+      <a href="tel:+78120000000">+7 (812) 000-00-00</a> •
+      ул. 1-я Красноармейская, д. 1
+    </span>
+  </div>
+</footer>
 </body>
 </html>
