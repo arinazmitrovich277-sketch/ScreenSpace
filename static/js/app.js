@@ -432,3 +432,15 @@ function initGarland() {
 
     header.append(garland);
 }
+function syncAuthScreen() {
+  const loginScreen = document.getElementById("login-screen");
+  const registerScreen = document.getElementById("register-screen");
+  if (!loginScreen || !registerScreen) return;
+
+  const isRegister = window.location.hash === "#register";
+  loginScreen.hidden = isRegister;
+  registerScreen.hidden = !isRegister;
+}
+
+window.addEventListener("hashchange", syncAuthScreen);
+document.addEventListener("DOMContentLoaded", syncAuthScreen);
